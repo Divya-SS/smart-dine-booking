@@ -6,9 +6,9 @@
     -- Insert Users (password is 'password123' hashed with bcrypt)
     -- Hash generated using: bcrypt.hashSync('password123', 10)
     INSERT INTO users (name, email, password, phone, role) VALUES
-    ('Admin User', 'admin@smartdine.com', '$2a$10$rKvL0Z8yqF5R5Z5Z5Z5Z5uO5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5a', '9999999999', 'admin'),
-    ('John Doe', 'john@example.com', '$2a$10$rKvL0Z8yqF5R5Z5Z5Z5Z5uO5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5a', '9876543210', 'customer'),
-    ('Jane Smith', 'jane@example.com', '$2a$10$rKvL0Z8yqF5R5Z5Z5Z5Z5uO5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5a', '9876543211', 'customer');
+    ('Admin User', 'admin@smartdine.com', '$10$ecK7ncS59AA5PiBctGct8OUakh.wKKlDKQGc5M8bPfdO1Hgs7/pNS', '9999999999', 'admin'),
+    ('John Doe', 'john@example.com', '$10$ecK7ncS59AA5PiBctGct8OUakh.wKKlDKQGc5M8bPfdO1Hgs7/pNS', '9876543210', 'customer'),
+    ('Jane Smith', 'jane@example.com', '$10$ecK7ncS59AA5PiBctGct8OUakh.wKKlDKQGc5M8bPfdO1Hgs7/pNS', '9876543211', 'customer');
 
     -- Insert Restaurants
     INSERT INTO restaurants (name, description, cuisine, location, address, phone, email, image_url, opening_time, closing_time, status) VALUES
