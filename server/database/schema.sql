@@ -1,9 +1,7 @@
 -- Smart Dine Booking System - Database Schema
 -- MySQL Database Schema
 
--- Create database if not exists
-CREATE DATABASE IF NOT EXISTS smart_dine_db;
-USE smart_dine_db;
+
 
 -- Drop tables if they exist (in correct order due to foreign keys)
 DROP TABLE IF EXISTS bookings;

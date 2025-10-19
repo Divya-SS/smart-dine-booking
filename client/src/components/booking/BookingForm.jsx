@@ -34,13 +34,28 @@ const BookingForm = ({ restaurant, onSuccess, onCancel }) => {
     }
   }, [formData.booking_date, formData.booking_time, formData.num_guests]);
 
-  const fetchTimeSlots = async () => {
-    try {
-      const response = await restaurantService.getTimeSlots(restaurant.id, formData.booking_date);
-      setTimeSlots(response.data.slots);
-    } catch (error) {
-      console.error('Error fetching time slots:', error);
+  const fetchTimeSlots = () => {
+    // Generate time slots from 10:00 AM to 10:00 PM in 30-minute intervals
+    const slots = [];
+    for (let hour = 10; hour <= 22; hour++) {
+      for (let minute = 0; minute < 60; minute += 30) {
+        if (hour === 22 && minute > 0) break; // Stop at 10:00 PM
+        
+        const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}:00`;
+        const period = hour >= 12 ? 'PM' : 'AM';
+        const displayHour = hour > 12 ? hour - 12 : hour === 0 ? 12 : hour;
+        const displayMinute = minute.toString().padStart(2, '0');
+        const displayTime = `${displayHour}:${displayMinute} ${period}`;
+        
+        slots.push({
+          id: `${hour}-${minute}`,
+          time: timeString,
+          display: displayTime,
+          available_tables: 10
+        });
+      }
     }
+    setTimeSlots(slots);
   };
 
   const checkTableAvailability = async () => {
@@ -171,7 +186,7 @@ const BookingForm = ({ restaurant, onSuccess, onCancel }) => {
           <option value="">Select time</option>
           {timeSlots.map((slot) => (
             <option key={slot.id} value={slot.time}>
-              {slot.time.substring(0, 5)} {slot.available_tables > 0 ? `(${slot.available_tables} tables available)` : '(Full)'}
+              {slot.display || slot.time.substring(0, 5)} {slot.available_tables > 0 ? `(${slot.available_tables} tables available)` : '(Full)'}
             </option>
           ))}
         </select>
@@ -270,4 +285,3 @@ const BookingForm = ({ restaurant, onSuccess, onCancel }) => {
 };
 
 export default BookingForm;
-

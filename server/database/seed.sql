@@ -1,7 +1,7 @@
     -- Smart Dine Booking System - Seed Data
     -- Sample data for testing and development
 
-    USE smart_dine_db;
+   
 
     -- Insert Users (password is 'password123' hashed with bcrypt)
     -- Hash generated using: bcrypt.hashSync('password123', 10)
